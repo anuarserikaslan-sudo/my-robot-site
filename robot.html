@@ -1,0 +1,718 @@
+[02:28, 14.06.2026] Ануар: html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RoboFuture | Передовая робототехника</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesom…
+[02:39, 14.06.2026] Ануар: <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RoboFuture | Передовая робототехника</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a14;
+            color: #eef5ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* кастомный скролл */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101018;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* глобальные классы */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, #60a5fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .section-sub {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 680px;
+            margin-bottom: 3rem;
+        }
+
+        /* кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(95deg, #2563eb, #1e40af);
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(59,130,246,0.5);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.2);
+        }
+        .btn i {
+            font-size: 1rem;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(95deg, #3b82f6, #2563eb);
+            box-shadow: 0 15px 30px rgba(37,99,235,0.4);
+            border-color: #3b82f6;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #3b82f6;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: rgba(59,130,246,0.15);
+            transform: translateY(-3px);
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(59,130,246,0.2);
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #fff, #38bdf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: #3b82f6;
+            background: none;
+            -webkit-background-clip: unset;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+        .menu-icon {
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: none;
+            color: #e2e8f0;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 10% 20%, rgba(37,99,235,0.08) 0%, #0a0a14 80%);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-content .gradient-text {
+            background: linear-gradient(135deg, #ffffff, #3b82f6, #a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #9ca3af;
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+            animation: float 5s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* карточки роботов */
+        .robots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .robot-card {
+            background: rgba(20, 22, 36, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(59,130,246,0.2);
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3);
+        }
+        .robot-card:hover {
+            transform: translateY(-8px);
+            border-color: #3b82f6;
+            box-shadow: 0 20px 30px -10px rgba(59,130,246,0.3);
+            background: rgba(30, 32, 52, 0.8);
+        }
+        .robot-icon {
+            font-size: 3rem;
+            color: #3b82f6;
+            margin-bottom: 20px;
+        }
+        .robot-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        .robot-card p {
+            color: #a0aec0;
+            font-size: 0.95rem;
+        }
+
+        /* преимущества */
+        .advantages {
+            background: linear-gradient(180deg, #0a0a14 0%, #0f1120 100%);
+        }
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+            margin-top: 30px;
+        }
+        .adv-item {
+            text-align: center;
+            padding: 20px;
+        }
+        .adv-item i {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #3b82f6, #a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .adv-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* CTA форма */
+        .cta-section {
+            background: radial-gradient(ellipse at 50% 50%, #1e293b, #0a0a14);
+            border-radius: 48px;
+            margin: 20px 24px;
+            padding: 60px 40px;
+            text-align: center;
+            border: 1px solid #2563eb30;
+        }
+        .cta-section h2 {
+            background: none;
+            color: white;
+            -webkit-background-clip: unset;
+        }
+        .cta-form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .cta-form input {
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: none;
+            background: #0f1222;
+            color: white;
+            width: 280px;
+            font-size: 1rem;
+            border: 1px solid #2d3a5e;
+            outline: none;
+            transition: 0.2s;
+        }
+        .cta-form input:focus {
+            border-color: #3b82f6;
+        }
+
+        /* footer */
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 40px 0 30px;
+            background: #05050c;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .footer-logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+        .social-links a {
+            color: #94a3b8;
+            font-size: 1.4rem;
+            margin-left: 20px;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            color: #3b82f6;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: #4b5563;
+            font-size: 0.8rem;
+        }
+
+        /* адаптивность */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: rgba(10, 10, 20, 0.98);
+                backdrop-filter: blur(20px);
+                width: 100%;
+                flex-direction: column;
+                padding: 30px 0;
+                gap: 25px;
+                transition: 0.3s ease;
+                border-bottom: 1px solid #2563eb;
+                z-index: 99;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .cta-section {
+                margin: 20px 16px;
+                padding: 40px 20px;
+            }
+        }
+        @media (max-width: 540px) {
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">Robo<span>Future</span> <i class="fas fa-microchip"></i></div>
+            <div class="menu-icon" id="menuIcon">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Главная</a>
+                <a href="#robots">Роботы</a>
+                <a href="#advantages">Технологии</a>
+                <a href="#contact">Контакты</a>
+                <a href="#" class="btn-outline btn" style="padding: 8px 20px;"><i class="fas fa-user-astronaut"></i> Вход</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HERO секция -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Инженерия будущего — <span class="gradient-text">робототехника</span> нового поколения</h1>
+                <p>Искусственный интеллект, продвинутая мехатроника и автономные системы. Откройте мир, где технологии служат человечеству.</p>
+                <div class="hero-buttons">
+                    <a href="#robots" class="btn"><i class="fas fa-robot"></i> Исследовать технологии</a>
+                    <a href="#" class="btn-outline btn"><i class="fas fa-play-circle"></i> Смотреть демо</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&auto=format" alt="Робот AI">
+            </div>
+        </div>
+    </section>
+
+    <!-- ВИДЫ РОБОТОВ -->
+    <section id="robots">
+        <div class="container">
+            <h2>Инновационные платформы</h2>
+            <div class="section-sub">Роботизированные системы, меняющие промышленность, медицину и повседневность</div>
+            <div class="robots-grid">
+                <div class="robot-card">
+                    <div class="robot-icon"><i class="fas fa-industry"></i></div>
+                    <h3>Промышленные</h3>
+                    <p>Автоматизация заводов, точная сборка, логистика. Коботы нового поколения с AI-контролем.</p>
+                </div>
+                <div class="robot-card">
+                    <div class="robot-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Медицинские</h3>
+                    <p>Роботы-хирурги, экзоскелеты для реабилитации, диагностика на основе нейросетей.</p>
+                </div>
+                <div class="robot-card">
+                    <div class="robot-icon"><i class="fas fa-home"></i></div>
+                    <h3>Бытовые ассистенты</h3>
+                    <p>Умная техника, роботы-компаньоны, системы "умный дом" с адаптивным ИИ.</p>
+                </div>
+                <div class="robot-card">
+                    <div class="robot-icon"><i class="fas fa-globe-asia"></i></div>
+                    <h3>Исследовательские</h3>
+                    <p>Аппараты для океанских глубин, марсоходы, дроны для мониторинга экологии.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section id="advantages" class="advantages">
+        <div class="container">
+            <h2>Почему роботизация — это рывок вперёд</h2>
+            <div class="section-sub">Синтез передовых алгоритмов и надёжной механики</div>
+            <div class="adv-grid">
+                <div class="adv-item">
+                    <i class="fas fa-brain"></i>
+                    <h4>Искусственный интеллект</h4>
+                    <p>Машинное обучение и обработка данных в реальном времени</p>
+                </div>
+                <div class="adv-item">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Энергоэффективность</h4>
+                    <p>Интеллектуальное управление питанием, новые аккумуляторы</p>
+                </div>
+                <div class="adv-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Безопасность</h4>
+                    <p>Многоуровневые сенсоры и надёжные системы контроля</p>
+                </div>
+                <div class="adv-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Производительность</h4>
+                    <p>Рост эффективности на 200-300% на сложных задачах</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистика / динамическая секция с простым счётчиком (JS) -->
+    <section style="padding: 40px 0;">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; text-align: center; background: rgba(15,25,45,0.5); border-radius: 60px; padding: 40px 20px; backdrop-filter: blur(10px);">
+                <div>
+                    <div class="counter" id="counter1" data-target="158">0</div>
+                    <p>+ активных проектов</p>
+                </div>
+                <div>
+                    <div class="counter" id="counter2" data-target="47">0</div>
+                    <p>патентов в робототехнике</p>
+                </div>
+                <div>
+                    <div class="counter" id="counter3" data-target="24">0</div>
+                    <p>стран-партнёров</p>
+                </div>
+                <div>
+                    <div class="counter" id="counter4" data-target="1.2M">0</div>
+                    <p>часов автономной работы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / подписка на новости -->
+    <section id="contact">
+        <div class="container">
+            <div class="cta-section">
+                <h2>Станьте частью технологической революции</h2>
+                <p style="color: #cbd5e1; max-width: 550px; margin: 15px auto;">Подпишитесь на дайджест новейших разработок, вебинары и первые демо-доступы.</p>
+                <div class="cta-form">
+                    <input type="email" placeholder="Ваш e-mail" id="emailInput">
+                    <button class="btn" id="subscribeBtn"><i class="fas fa-paper-plane"></i> Подписаться</button>
+                </div>
+                <p id="formMessage" style="margin-top: 20px; font-size: 0.9rem; color: #86efac;"></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">RoboFuture <i class="fas fa-cogs"></i></div>
+                <p style="margin-top: 12px; color: #7e8b9e;">Создаём интеллектуальных роботов<br>для устойчивого будущего</p>
+            </div>
+            <div>
+                <h4>Навигация</h4>
+                <p><a href="#home" style="color: #9ca3af; text-decoration: none;">Главная</a></p>
+                <p><a href="#robots" style="color: #9ca3af; text-decoration: none;">Роботы</a></p>
+                <p><a href="#advantages" style="color: #9ca3af; text-decoration: none;">Технологии</a></p>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <p><i class="fas fa-envelope"></i> hello@robofuture.tech</p>
+                <p><i class="fas fa-phone-alt"></i> +7 (495) 123-45-67</p>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 RoboFuture — инновации в робототехнике. Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Мобильное меню
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinks = document.getElementById('navLinks');
+    menuIcon.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    // Закрываем меню при клике на ссылку
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // Плавная прокрутка для всех якорей
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId === "#") return;
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Анимированные счётчики (Intersection Observer)
+    const counters = document.querySelectorAll('.counter');
+    let started = false;
+    function animateCounter(counter) {
+        const target = counter.getAttribute('data-target');
+        let targetNum = parseFloat(target);
+        if(target.includes('M')) {
+            targetNum = parseFloat(target) * 1000000;
+        }
+        let current = 0;
+        const increment = targetNum / 70;
+        const updateCounter = () => {
+            current += increment;
+            if(current < targetNum) {
+                if(target.includes('M')) {
+                    counter.innerText = (current / 1000000).toFixed(1) + 'M';
+                } else {
+                    counter.innerText = Math.floor(current);
+                }
+                requestAnimationFrame(updateCounter);
+            } else {
+                if(target.includes('M')) {
+                    counter.innerText = target;
+                } else {
+                    counter.innerText = target;
+                }
+            }
+        };
+        updateCounter();
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting && !started) {
+                started = true;
+                counters.forEach(counter => {
+                    animateCounter(counter);
+                });
+                observer.disconnect();
+            }
+        });
+    }, { threshold: 0.3 });
+    if(counters.length) observer.observe(counters[0]);
+
+    // Форма подписки с простой валидацией
+    const subscribeBtn = document.getElementById('subscribeBtn');
+    const emailInput = document.getElementById('emailInput');
+    const formMessage = document.getElementById('formMessage');
+    if(subscribeBtn) {
+        subscribeBtn.addEventListener('click', () => {
+            const email = emailInput.value.trim();
+            const emailPattern = /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/;
+            if(email === "") {
+                formMessage.style.color = "#f87171";
+                formMessage.innerText = "Введите email, чтобы получать новости робототехники!";
+                return;
+            }
+            if(!emailPattern.test(email)) {
+                formMessage.style.color = "#f87171";
+                formMessage.innerText = "Некорректный email. Попробуйте снова.";
+                return;
+            }
+            formMessage.style.color = "#86efac";
+            formMessage.innerText = Спасибо, ${email}! Вы подписаны на инновационные новости.;
+            emailInput.value = "";
+            setTimeout(() => {
+                formMessage.innerText = "";
+            }, 4000);
+        });
+    }
+
+    // Эффект появления карточек при скролле (лёгкий fade)
+    const cards = document.querySelectorAll('.robot-card, .adv-item');
+    const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                fadeObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        fadeObserver.observe(card);
+    });
+    // также применяем для hero-image и кнопок
+    const heroImg = document.querySelector('.hero-image');
+    if(heroImg) {
+        heroImg.style.opacity = '0';
+        heroImg.style.transform = 'translateX(30px)';
+        heroImg.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                    heroObserver.disconnect();
+                }
+            });
+        });
+        heroObserver.observe(heroImg);
+    }
+    const heroTitle = document.querySelector('.hero-content');
+    if(heroTitle) {
+        heroTitle.style.opacity = '0';
+        heroTitle.style.transform = 'translateY(30px)';
+        heroTitle.style.transition = 'opacity 0.7s 0.1s ease, transform 0.7s 0.1s ease';
+        const titleObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    titleObs.disconnect();
+                }
+            });
+        });
+        titleObs.observe(heroTitle);
+    }
+</script>
+</body>
+</html>
